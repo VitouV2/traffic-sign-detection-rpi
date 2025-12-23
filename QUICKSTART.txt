@@ -1,0 +1,117 @@
+╔══════════════════════════════════════════════════════════════╗
+║     🚦 TRAFFIC SIGN DETECTION - RASPBERRY PI QUICK START     ║
+╚══════════════════════════════════════════════════════════════╝
+
+📦 WHAT YOU NEED:
+  ✓ Raspberry Pi 4 (2GB+ RAM recommended)
+  ✓ USB Camera or Pi Camera
+  ✓ MicroSD card with Raspberry Pi OS
+  ✓ Your trained model file (best.pt)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SETUP (3 SIMPLE STEPS):
+
+  1️⃣  Copy this folder to your Raspberry Pi
+      └─ Use USB drive, SCP, or git clone
+
+  2️⃣  Run the setup script:
+      └─ bash setup_rpi.sh
+      └─ Wait 10-15 minutes for installation
+
+  3️⃣  Start detecting!
+      └─ source venv/bin/activate
+      └─ python detect_rpi.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 USAGE EXAMPLES:
+
+  Basic webcam detection:
+  └─ python detect_rpi.py
+
+  Custom settings:
+  └─ python detect_rpi.py --conf 0.5 --fps 10
+
+  Detect on image:
+  └─ python detect_rpi.py --mode image --source photo.jpg
+
+  Detect on video:
+  └─ python detect_rpi.py --mode video --source input.mp4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️  CONTROLS (During Detection):
+  
+  q  - Quit
+  s  - Save current frame
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 OPTIMIZATION TIPS:
+
+  For better FPS:
+  └─ Use lower resolution: --resolution 320x240
+  └─ Lower FPS limit: --fps 10
+  └─ Higher confidence: --conf 0.4
+
+  Recommended settings for RPi 4:
+  └─ python detect_rpi.py --fps 15 --resolution 640x480
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❓ TROUBLESHOOTING:
+
+  Camera not working?
+  └─ sudo raspi-config → Interface → Camera → Enable
+  └─ ls /dev/video*  (check if detected)
+
+  Slow performance?
+  └─ Lower resolution: --resolution 320x240
+  └─ Lower FPS: --fps 10
+
+  Import errors?
+  └─ source venv/bin/activate
+  └─ pip install -r requirements_rpi.txt
+
+  Model not found?
+  └─ Make sure best.pt is in this directory!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 IMPORTANT FILES:
+
+  best.pt              - Your trained model (REQUIRED!)
+  detect_rpi.py        - Main detection script
+  setup_rpi.sh         - Setup automation script
+  requirements_rpi.txt - Python dependencies
+  README_RPI.md        - Full documentation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 DETECTED SIGNS (15 Classes):
+
+  1. Cross Road                 9.  No U Turn
+  2. Keep Right                 10. Pedestrian Crossing
+  3. Left Road                  11. Road Junction Left
+  4. Max Speed 40               12. Road Junction Right
+  5. No Entry                   13. Slow Down
+  6. No Parking                 14. Stop
+  7. No Turn Left               15. Traffic Lights
+  8. No Turn Right
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 PRO TIPS:
+
+  • Always activate venv before running: source venv/bin/activate
+  • Keep your RPi cool with heatsinks/fan for best performance
+  • First run may be slow (model initialization)
+  • Press 's' during detection to save interesting frames
+  • Check README_RPI.md for complete documentation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 Ready to start? Run: bash setup_rpi.sh
+
+╚══════════════════════════════════════════════════════════════╝

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# YOLOv8
+runs/
+*.pt
+!yolov8n.pt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Detection outputs
+detections/
+*.jpg
+*.png
+*.mp4
+*.avi
+
+# Dataset
+dataset/
+data/
+
+# Logs
+*.log

@@ -1,0 +1,63 @@
+╔══════════════════════════════════════════════════════════════╗
+║                  ⚠️  IMPORTANT - MODEL FILE ⚠️                 ║
+╚══════════════════════════════════════════════════════════════╝
+
+📝 YOU NEED TO ADD YOUR TRAINED MODEL!
+
+This package includes:
+  ✓ yolov8n.pt - Base YOLOv8 model
+  ✗ best.pt    - YOUR trained model (NOT INCLUDED)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📥 WHERE TO GET YOUR MODEL:
+
+Your trained model is located at:
+  runs/detect/traffic_sign_detector/weights/best.pt
+
+Or wherever you saved it during training.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 HOW TO ADD IT:
+
+Option 1 - Before Copying to RPi:
+  1. Copy best.pt into this folder
+  2. Then transfer entire folder to Raspberry Pi
+
+Option 2 - After Copying to RPi:
+  1. Copy best.pt to USB drive
+  2. On Raspberry Pi:
+     cp /media/pi/USB_NAME/best.pt ~/traffic-sign-detection/
+
+Option 3 - Using SCP:
+  From your computer:
+  scp best.pt pi@raspberrypi.local:~/traffic-sign-detection/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ VERIFY MODEL IS PRESENT:
+
+After copying, verify with:
+  ls -lh best.pt
+
+Should show something like:
+  -rw-r--r-- 1 pi pi 6.2M Dec 23 10:00 best.pt
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚫 THE DETECTION WILL NOT WORK WITHOUT best.pt!
+
+The included yolov8n.pt is only the base model.
+You MUST add your trained best.pt for traffic sign detection.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 TESTING:
+
+After adding best.pt, test with:
+  python test_system.py
+
+This will verify your model loads correctly.
+
+╚══════════════════════════════════════════════════════════════╝

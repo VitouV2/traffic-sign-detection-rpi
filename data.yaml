@@ -1,0 +1,26 @@
+# Content of data.yaml
+# Raspberry Pi optimized paths
+path: ./dataset  # Relative path for portability
+train: ./dataset/train/images
+val: ./dataset/valid/images
+
+# Number of classes
+nc: 15
+
+# Class names in the exact order (0, 1, 2, ...)
+names:
+  0: Cross Road
+  1: Keep Right
+  2: Left Road
+  3: Max Speed 40
+  4: No Entry
+  5: No Parking
+  6: No Turn Left
+  7: No Turn Right
+  8: No U Turn
+  9: Pedestrian Crossing
+  10: Road Junction on The Left
+  11: Road Junction on The Right
+  12: Slow Down
+  13: Stop
+  14: Traffic Lights

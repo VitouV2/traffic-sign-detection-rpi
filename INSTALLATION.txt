@@ -1,0 +1,262 @@
+═══════════════════════════════════════════════════════════════
+  🚦 RASPBERRY PI 4 - COMPLETE INSTALLATION GUIDE 🚦
+═══════════════════════════════════════════════════════════════
+
+📋 PREREQUISITES:
+  • Raspberry Pi 4 (2GB RAM minimum, 4GB+ recommended)
+  • MicroSD card with Raspberry Pi OS (64-bit recommended)
+  • Camera (USB webcam or Pi Camera Module)
+  • Internet connection
+  • Your trained model file (best.pt)
+
+═══════════════════════════════════════════════════════════════
+
+📥 STEP 1: TRANSFER FILES TO RASPBERRY PI
+
+Option A - USB Drive (Easiest):
+  1. Copy the entire "traffic-sign-detection" folder to USB drive
+  2. Insert USB into Raspberry Pi
+  3. Open terminal and run:
+     cd ~
+     cp -r /media/pi/YOUR_USB_NAME/traffic-sign-detection ./
+     cd traffic-sign-detection
+
+Option B - SCP from Computer:
+  1. On your computer, open terminal
+  2. Navigate to project folder
+  3. Run:
+     scp -r traffic-sign-detection pi@raspberrypi.local:~/
+  4. On Raspberry Pi:
+     cd ~/traffic-sign-detection
+
+Option C - Git Clone:
+  1. Upload to GitHub first
+  2. On Raspberry Pi:
+     git clone https://github.com/YOUR_USERNAME/your-repo.git
+     cd your-repo
+
+═══════════════════════════════════════════════════════════════
+
+⚡ STEP 2: ADD YOUR MODEL FILE
+
+IMPORTANT: You need to copy your trained model!
+
+  1. Your trained model is typically at:
+     runs/detect/traffic_sign_detector/weights/best.pt
+  
+  2. Copy it to the project directory and rename to best.pt:
+     cp /path/to/your/best.pt ~/traffic-sign-detection/best.pt
+  
+  Or transfer via USB/SCP like in Step 1
+
+═══════════════════════════════════════════════════════════════
+
+🔧 STEP 3: RUN SETUP SCRIPT
+
+  1. Make setup script executable:
+     chmod +x setup_rpi.sh
+  
+  2. Run the setup:
+     bash setup_rpi.sh
+  
+  3. Wait 10-15 minutes while it:
+     ✓ Updates system packages
+     ✓ Installs dependencies
+     ✓ Creates virtual environment
+     ✓ Installs Python packages
+
+  ⏳ Time for a coffee break! ☕
+
+═══════════════════════════════════════════════════════════════
+
+🎥 STEP 4: ENABLE CAMERA (If using Pi Camera)
+
+  1. Run configuration:
+     sudo raspi-config
+  
+  2. Navigate to:
+     Interface Options → Camera → Enable
+  
+  3. Reboot:
+     sudo reboot
+  
+  4. Test camera (after reboot):
+     libcamera-hello
+
+  Note: USB cameras usually work without this step
+
+═══════════════════════════════════════════════════════════════
+
+✅ STEP 5: VERIFY INSTALLATION
+
+  1. Go to project directory:
+     cd ~/traffic-sign-detection
+  
+  2. Activate virtual environment:
+     source venv/bin/activate
+  
+  3. Run system test:
+     python test_system.py
+  
+  4. Check that all tests pass:
+     ✓ Python packages
+     ✓ Model file
+     ✓ Camera access
+     ✓ Model loading
+
+═══════════════════════════════════════════════════════════════
+
+🚀 STEP 6: RUN YOUR FIRST DETECTION!
+
+Basic Webcam Detection:
+  source venv/bin/activate
+  python detect_rpi.py
+
+You should see:
+  • Camera feed opens
+  • Traffic signs detected in real-time
+  • FPS counter displayed
+  • Press 'q' to quit, 's' to save frame
+
+═══════════════════════════════════════════════════════════════
+
+🎮 USAGE EXAMPLES:
+
+Webcam with custom settings:
+  python detect_rpi.py --conf 0.5 --fps 10 --resolution 640x480
+
+Detect on image:
+  python detect_rpi.py --mode image --source image.jpg
+
+Detect on video:
+  python detect_rpi.py --mode video --source video.mp4 --output result.mp4
+
+Simple image test:
+  python simple_test.py test_image.jpg
+
+═══════════════════════════════════════════════════════════════
+
+⚙️ OPTIMIZATION FOR YOUR RASPBERRY PI:
+
+For Best Performance:
+  python detect_rpi.py --fps 15 --resolution 640x480 --conf 0.3
+
+For Lower CPU Usage:
+  python detect_rpi.py --fps 10 --resolution 320x240 --conf 0.4
+
+For Higher Accuracy (slower):
+  python detect_rpi.py --fps 8 --resolution 640x480 --conf 0.2
+
+═══════════════════════════════════════════════════════════════
+
+🔍 TROUBLESHOOTING:
+
+Problem: "Camera not found"
+Solution:
+  • Check camera connection
+  • For Pi Camera: sudo raspi-config → Enable Camera
+  • Check: ls /dev/video*
+  • Try: v4l2-ctl --list-devices
+
+Problem: "No module named ultralytics"
+Solution:
+  • Activate environment: source venv/bin/activate
+  • Reinstall: pip install -r requirements_rpi.txt
+
+Problem: "Model file not found"
+Solution:
+  • Ensure best.pt is in project directory
+  • Check: ls -lh best.pt
+
+Problem: Very slow / laggy
+Solution:
+  • Lower resolution: --resolution 320x240
+  • Lower FPS: --fps 10
+  • Ensure good cooling (add heatsink/fan)
+  • Check CPU temperature: vcgencmd measure_temp
+
+Problem: Out of memory
+Solution:
+  • Increase swap space:
+    sudo dphys-swapfile swapoff
+    sudo nano /etc/dphys-swapfile
+    # Set CONF_SWAPSIZE=2048
+    sudo dphys-swapfile setup
+    sudo dphys-swapfile swapon
+
+═══════════════════════════════════════════════════════════════
+
+📂 PROJECT FILES EXPLAINED:
+
+  best.pt              - Your trained YOLOv8 model (REQUIRED)
+  detect_rpi.py        - Main detection script (versatile)
+  simple_test.py       - Simple single image test
+  test_system.py       - Verify installation
+  setup_rpi.sh         - Automated setup script
+  requirements_rpi.txt - Python dependencies
+  data.yaml            - Dataset configuration
+  README_RPI.md        - Complete documentation
+  QUICKSTART.txt       - Quick reference guide
+
+═══════════════════════════════════════════════════════════════
+
+💡 PRO TIPS:
+
+  1. Always activate virtual environment:
+     source venv/bin/activate
+
+  2. Test with simple_test.py first:
+     python simple_test.py test_image.jpg
+
+  3. Monitor performance:
+     htop  (install: sudo apt install htop)
+
+  4. Check temperature:
+     watch -n 2 vcgencmd measure_temp
+
+  5. Add cooling for sustained use:
+     • Heatsinks on CPU/RAM
+     • Small 5V fan
+     • Keep in ventilated area
+
+  6. Save detection results:
+     Press 's' during live detection
+
+  7. For remote viewing:
+     ssh -X pi@raspberrypi.local
+     cd traffic-sign-detection
+     source venv/bin/activate
+     python detect_rpi.py
+
+═══════════════════════════════════════════════════════════════
+
+🎯 NEXT STEPS:
+
+  ✓ Installation complete
+  ✓ System verified
+  ✓ First detection successful
+
+Now you can:
+  • Run continuous detection on camera
+  • Process video files
+  • Batch process images
+  • Integrate into other projects
+  • Set up autostart on boot (see README_RPI.md)
+
+═══════════════════════════════════════════════════════════════
+
+📚 MORE INFORMATION:
+
+  • Full documentation: README_RPI.md
+  • Quick reference: QUICKSTART.txt
+  • Help command: python detect_rpi.py --help
+
+═══════════════════════════════════════════════════════════════
+
+🎉 READY TO GO!
+
+Your Raspberry Pi is now a traffic sign detection system!
+
+For help: Check README_RPI.md or run python detect_rpi.py --help
+
+═══════════════════════════════════════════════════════════════

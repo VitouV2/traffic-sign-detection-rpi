@@ -1,0 +1,13 @@
+# Raspberry Pi 4 Optimized Requirements
+# Install these with: pip install -r requirements_rpi.txt
+
+# Core dependencies
+ultralytics==8.0.196
+opencv-python-headless==4.8.1.78  # Headless version for better RPi performance
+numpy==1.24.3  # Compatible with RPi
+pillow==10.0.0
+
+# Optional but recommended for better performance
+# Uncomment if you want web interface
+# flask==3.0.0
+# Note: Gradio can be heavy on RPi, using Flask as lighter alternative

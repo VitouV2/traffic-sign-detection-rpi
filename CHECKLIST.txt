@@ -1,0 +1,197 @@
+╔══════════════════════════════════════════════════════════════╗
+║          📋 RASPBERRY PI SETUP CHECKLIST 📋                  ║
+╚══════════════════════════════════════════════════════════════╝
+
+Print this page and check off items as you complete them!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BEFORE YOU START:
+
+[ ] Raspberry Pi 4 (2GB+ RAM)
+[ ] Camera (USB or Pi Camera Module)
+[ ] MicroSD card with Raspberry Pi OS installed
+[ ] Power supply for Raspberry Pi
+[ ] Internet connection
+[ ] Have your trained model file (best.pt)
+[ ] Optional: Keyboard, mouse, monitor (or use SSH)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: TRANSFER FILES
+
+[ ] Downloaded/copied traffic-sign-detection folder
+[ ] Transferred folder to Raspberry Pi via:
+    [ ] USB drive, OR
+    [ ] SCP, OR
+    [ ] Git clone
+[ ] Folder is at: ~/traffic-sign-detection/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 2: ADD MODEL FILE ⚠️ CRITICAL
+
+[ ] Located your trained model file (best.pt)
+[ ] Copied best.pt to traffic-sign-detection folder
+[ ] Verified with: ls -lh best.pt
+[ ] File size looks correct (~6-12 MB)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 3: RUN SETUP SCRIPT
+
+[ ] Opened terminal
+[ ] Navigated to: cd ~/traffic-sign-detection
+[ ] Made script executable: chmod +x setup_rpi.sh
+[ ] Ran setup: bash setup_rpi.sh
+[ ] Waited 10-15 minutes for completion
+[ ] No errors during installation
+[ ] Virtual environment created successfully
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 4: ENABLE CAMERA (if using Pi Camera)
+
+[ ] Ran: sudo raspi-config
+[ ] Selected: Interface Options → Camera
+[ ] Enabled camera
+[ ] Rebooted: sudo reboot
+[ ] After reboot, tested: libcamera-hello
+
+Note: Skip this if using USB camera
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 5: VERIFY INSTALLATION
+
+[ ] Activated environment: source venv/bin/activate
+[ ] Ran test: python test_system.py
+[ ] Python packages: ✓
+[ ] Model file found: ✓
+[ ] Camera working: ✓
+[ ] Model loading: ✓
+[ ] All checks passed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 6: FIRST TEST RUN
+
+[ ] Activated environment: source venv/bin/activate
+[ ] Ran: python detect_rpi.py
+[ ] Camera feed opened
+[ ] Can see video on screen
+[ ] FPS displayed
+[ ] Traffic signs detected (if any in view)
+[ ] Pressed 'q' to quit successfully
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ADDITIONAL TESTS (Optional):
+
+[ ] Tested image detection:
+    python simple_test.py test_image.jpg
+
+[ ] Tested video detection:
+    python detect_rpi.py --mode video --source video.mp4
+
+[ ] Tested batch processing:
+    python batch_detect.py images/ results/
+
+[ ] Tested different settings:
+    python detect_rpi.py --fps 10 --resolution 320x240
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPTIMIZATION (Optional):
+
+[ ] Tested different resolutions for best performance
+[ ] Found optimal FPS setting
+[ ] Adjusted confidence threshold
+[ ] Added cooling (heatsink/fan) if needed
+[ ] Checked CPU temperature: vcgencmd measure_temp
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TROUBLESHOOTING CHECKLIST:
+
+If camera doesn't work:
+[ ] Camera physically connected
+[ ] Camera enabled in raspi-config (for Pi Camera)
+[ ] Checked: ls /dev/video*
+[ ] Checked permissions: sudo usermod -a -G video $USER
+[ ] Logged out and back in
+
+If slow/laggy:
+[ ] Lowered resolution: --resolution 320x240
+[ ] Lowered FPS: --fps 10
+[ ] Increased confidence: --conf 0.4
+[ ] Added cooling to Raspberry Pi
+[ ] Closed other programs
+
+If import errors:
+[ ] Activated virtual environment first
+[ ] Reinstalled: pip install -r requirements_rpi.txt
+[ ] Checked Python version: python --version
+
+If model not found:
+[ ] Checked best.pt exists: ls -lh best.pt
+[ ] Verified model is in correct directory
+[ ] Checked file size (should be ~6-12 MB)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FINAL VERIFICATION:
+
+[ ] System fully operational
+[ ] Camera working smoothly
+[ ] Detection accurate
+[ ] Performance acceptable
+[ ] Saved example detections
+[ ] Documented settings that work best
+[ ] Bookmarked useful commands
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USEFUL COMMANDS TO REMEMBER:
+
+Activate environment:
+  source venv/bin/activate
+
+Basic detection:
+  python detect_rpi.py
+
+Optimized settings:
+  python detect_rpi.py --fps 15 --resolution 640x480
+
+Test system:
+  python test_system.py
+
+Check temperature:
+  vcgencmd measure_temp
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NOTES:
+
+Date completed: _______________
+
+Best settings found:
+  Resolution: ______________
+  FPS: ______________
+  Confidence: ______________
+
+Issues encountered:
+_______________________________________________________
+_______________________________________________________
+_______________________________________________________
+
+Additional notes:
+_______________________________________________________
+_______________________________________________________
+_______________________________________________________
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ ALL DONE! Your system is ready for traffic sign detection!
+
+╚══════════════════════════════════════════════════════════════╝
